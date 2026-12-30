@@ -1,0 +1,6 @@
+metal-prefix-scan-radix
+*.o
+*.metallib
+__pycache__/
+.DS_Store
+verify_tmp/

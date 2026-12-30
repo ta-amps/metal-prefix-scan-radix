@@ -1,0 +1,156 @@
+{
+  "algorithm" : {
+    "cpu_baseline" : "Swift Array.sort() (Timsort, stable key-value sort)",
+    "prefix_scan" : "Blelloch work-efficient exclusive prefix sum (512 elems\/TG, 256 threads, bank-conflict-free SLM)",
+    "radix_sort" : "4-bit (16-bin) 8-pass stable LSD GPU radix sort (1,024 keys\/TG, zero-atomic uint4 packed 16-bit Blelloch rank scan, coalesced SLM scatter)"
+  },
+  "benchmark_date" : "2026-12-30",
+  "gpu_device" : "Intel(R) Iris(TM) Graphics 6000",
+  "parity_summary" : {
+    "total_key_mismatches" : 0,
+    "total_stability_mismatches" : 0
+  },
+  "prefix_scan_results" : [
+    {
+      "count" : 65536,
+      "cpu_ms" : 0.050000000000000003,
+      "gpu_bandwidth_gb_s" : 1.48,
+      "gpu_melems_per_sec" : 184.94999999999999,
+      "gpu_ms" : 0.35399999999999998,
+      "mismatches" : 0,
+      "speedup_vs_cpu" : 0.14000000000000001,
+      "wall_ms" : 0.502
+    },
+    {
+      "count" : 262144,
+      "cpu_ms" : 0.161,
+      "gpu_bandwidth_gb_s" : 3.04,
+      "gpu_melems_per_sec" : 379.55000000000001,
+      "gpu_ms" : 0.69099999999999995,
+      "mismatches" : 0,
+      "speedup_vs_cpu" : 0.23000000000000001,
+      "wall_ms" : 0.85199999999999998
+    },
+    {
+      "count" : 1048576,
+      "cpu_ms" : 0.93200000000000005,
+      "gpu_bandwidth_gb_s" : 4.5899999999999999,
+      "gpu_melems_per_sec" : 573.98000000000002,
+      "gpu_ms" : 1.827,
+      "mismatches" : 0,
+      "speedup_vs_cpu" : 0.51000000000000001,
+      "wall_ms" : 2.2210000000000001
+    }
+  ],
+  "radix_sort_results" : [
+    {
+      "count" : 65536,
+      "cpu_mkeys_per_sec" : 12.550000000000001,
+      "cpu_ms" : 5.2210000000000001,
+      "distribution" : "uniform",
+      "gpu_mkeys_per_sec" : 22.539999999999999,
+      "gpu_ms" : 2.907,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 1.8,
+      "stability_mismatches" : 0,
+      "wall_ms" : 3.8010000000000002
+    },
+    {
+      "count" : 262144,
+      "cpu_mkeys_per_sec" : 11.51,
+      "cpu_ms" : 22.777000000000001,
+      "distribution" : "uniform",
+      "gpu_mkeys_per_sec" : 40.57,
+      "gpu_ms" : 6.4619999999999997,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 3.52,
+      "stability_mismatches" : 0,
+      "wall_ms" : 7.2130000000000001
+    },
+    {
+      "count" : 1048576,
+      "cpu_mkeys_per_sec" : 10.220000000000001,
+      "cpu_ms" : 102.625,
+      "distribution" : "uniform",
+      "gpu_mkeys_per_sec" : 47.460000000000001,
+      "gpu_ms" : 22.096,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 4.6399999999999997,
+      "stability_mismatches" : 0,
+      "wall_ms" : 22.954999999999998
+    },
+    {
+      "count" : 65536,
+      "cpu_mkeys_per_sec" : 20.760000000000002,
+      "cpu_ms" : 3.157,
+      "distribution" : "zipf",
+      "gpu_mkeys_per_sec" : 24.890000000000001,
+      "gpu_ms" : 2.633,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 1.2,
+      "stability_mismatches" : 0,
+      "wall_ms" : 3.1749999999999998
+    },
+    {
+      "count" : 262144,
+      "cpu_mkeys_per_sec" : 18.059999999999999,
+      "cpu_ms" : 14.516999999999999,
+      "distribution" : "zipf",
+      "gpu_mkeys_per_sec" : 40.939999999999998,
+      "gpu_ms" : 6.4029999999999996,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 2.27,
+      "stability_mismatches" : 0,
+      "wall_ms" : 7.0650000000000004
+    },
+    {
+      "count" : 1048576,
+      "cpu_mkeys_per_sec" : 16.949999999999999,
+      "cpu_ms" : 61.845999999999997,
+      "distribution" : "zipf",
+      "gpu_mkeys_per_sec" : 49.899999999999999,
+      "gpu_ms" : 21.013000000000002,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 2.9399999999999999,
+      "stability_mismatches" : 0,
+      "wall_ms" : 21.709
+    },
+    {
+      "count" : 65536,
+      "cpu_mkeys_per_sec" : 29.350000000000001,
+      "cpu_ms" : 2.2330000000000001,
+      "distribution" : "duplicates",
+      "gpu_mkeys_per_sec" : 25.539999999999999,
+      "gpu_ms" : 2.5659999999999998,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 0.87,
+      "stability_mismatches" : 0,
+      "wall_ms" : 3.3399999999999999
+    },
+    {
+      "count" : 262144,
+      "cpu_mkeys_per_sec" : 26.129999999999999,
+      "cpu_ms" : 10.031000000000001,
+      "distribution" : "duplicates",
+      "gpu_mkeys_per_sec" : 42.539999999999999,
+      "gpu_ms" : 6.1619999999999999,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 1.6299999999999999,
+      "stability_mismatches" : 0,
+      "wall_ms" : 6.8339999999999996
+    },
+    {
+      "count" : 1048576,
+      "cpu_mkeys_per_sec" : 22.609999999999999,
+      "cpu_ms" : 46.384999999999998,
+      "distribution" : "duplicates",
+      "gpu_mkeys_per_sec" : 51.439999999999998,
+      "gpu_ms" : 20.384,
+      "key_mismatches" : 0,
+      "speedup_vs_cpu" : 2.2799999999999998,
+      "stability_mismatches" : 0,
+      "wall_ms" : 21.206
+    }
+  ],
+  "timestamp_utc" : "2026-12-30T14:31:07Z"
+}
